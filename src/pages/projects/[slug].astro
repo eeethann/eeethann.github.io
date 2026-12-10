@@ -28,60 +28,65 @@ const { title, summary, role, result, period, stack } = project.data;
       <p class="eyebrow"><a href={url()}>Projects</a></p>
       <h1>{title}</h1>
       <p class="lede"><Text value={summary} /></p>
-      <dl class="facts">
-        <div>
-          <dt>Role</dt>
-          <dd><Text value={role} /></dd>
-        </div>
+    </header>
+
+    <div class="with-aside">
+      <aside class="card facts">
         {
           result && (
-            <div>
-              <dt>Result</dt>
-              <dd>
+            <div class="result">
+              <h2>Result</h2>
+              <p>
                 <Text value={result} />
-              </dd>
+              </p>
             </div>
           )
         }
+        <h2>Role</h2>
+        <p><Text value={role} /></p>
         {
           period && (
-            <div>
-              <dt>When</dt>
-              <dd>
+            <>
+              <h2>When</h2>
+              <p>
                 <Text value={period} />
-              </dd>
-            </div>
+              </p>
+            </>
           )
         }
         {
           stack.length > 0 && (
-            <div>
-              <dt>Tools</dt>
-              <dd>{stack.join(', ')}</dd>
-            </div>
+            <>
+              <h2>Tools</h2>
+              <ul class="tags">
+                {stack.map((tool) => (
+                  <li>{tool}</li>
+                ))}
+              </ul>
+            </>
           )
         }
-      </dl>
-    </header>
+      </aside>
 
-    <div class="prose">
-      <Content />
+      <div class="prose">
+        <Content />
+      </div>
     </div>
   </article>
 
   <nav class="more" aria-label="More projects">
     {
       previous && (
-        <a class="prev" href={url(`projects/${previous.id}/`)}>
-          <span>Previous</span>
+        <a class="prev card" href={url(`projects/${previous.id}/`)}>
+          <span>Previous project</span>
           {previous.data.title}
         </a>
       )
     }
     {
       next && (
-        <a class="next" href={url(`projects/${next.id}/`)}>
-          <span>Next</span>
+        <a class="next card" href={url(`projects/${next.id}/`)}>
+          <span>Next project</span>
           {next.data.title}
         </a>
       )
@@ -91,56 +96,79 @@ const { title, summary, role, result, period, stack } = project.data;
 
 <style>
   .project-header {
-    margin-bottom: 2.5rem;
+    margin-bottom: 2.25rem;
+  }
+  .project-header h1 {
+    max-width: 48rem;
   }
   .eyebrow a {
     color: inherit;
   }
-  .facts {
-    margin: 1.75rem 0 0;
-    border-top: 1px solid var(--line);
-  }
-  .facts div {
-    display: grid;
-    grid-template-columns: 5.5rem 1fr;
-    gap: 1rem;
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .facts dt {
-    color: var(--muted);
-    font-size: 0.9rem;
-    padding-top: 0.1rem;
-  }
-  .facts dd {
+  .facts p {
     margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+  .facts .result {
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .facts .result h2 {
+    color: var(--accent);
+    margin-top: 0;
+  }
+  .facts .result p {
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tags li {
+    margin: 0;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .prose > :global(h2:first-child) {
+    margin-top: 0;
   }
   .more {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+    gap: 1.25rem;
     margin-top: 4rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
   }
   .more a {
     text-decoration: none;
     font-weight: 600;
+    color: var(--text);
+    padding: 1rem 1.25rem;
   }
   .more a:hover {
-    text-decoration: underline;
+    border-color: var(--accent);
+    color: var(--accent);
   }
   .more span {
     display: block;
     color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 400;
+    font-size: 0.82rem;
+    font-weight: 500;
   }
   .more .next {
     grid-column: 2;
     text-align: right;
   }
-  @media (max-width: 30rem) {
+  @media (max-width: 34rem) {
     .more {
       grid-template-columns: 1fr;
     }

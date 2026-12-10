@@ -2,6 +2,7 @@
 title: "A home lab that watches and backs up itself"
 summary: "Four machines running about a dozen services, with nightly backups, a watchdog and a security monitor that alert my phone."
 role: "Personal project. I designed and run it, building with an AI coding assistant"
+result: "The watchdog caught the Pi going offline and an overdue backup, and reported each recovery"
 period: "Ongoing"
 stack: ["Linux", "systemd", "Python", "SQLite", "rsync", "SSH", "Tailscale", "Playwright"]
 order: 30

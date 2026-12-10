@@ -49,6 +49,7 @@ const onProjects = !onAbout && !onSkills;
     </main>
     <footer class="site-footer">
       <p>{name}</p>
+      {!isTodo(site.email) && site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
     </footer>
   </body>
 </html>

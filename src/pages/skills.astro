@@ -7,5 +7,32 @@ import { Content } from '../content/skills.md';
 <Base title="Skills">
   <h1>Skills</h1>
   <p class="lede">What I have worked with, grouped by area. The last section lists things I have explored or designed but not built.</p>
-  <Content />
+  <div class="groups">
+    <Content />
+  </div>
 </Base>
+
+<style>
+  .groups {
+    margin-top: 2.5rem;
+  }
+  .groups :global(h2) {
+    font-size: 1.15rem;
+    margin: 0 0 0.6rem;
+    padding-top: 0.2rem;
+    break-after: avoid;
+  }
+  .groups :global(ul) {
+    margin: 0 0 2.25rem;
+    padding-left: 1.1rem;
+    font-size: 0.98rem;
+    break-inside: avoid;
+  }
+  /* Two columns on a wide screen, one on a phone. */
+  @media (min-width: 56rem) {
+    .groups {
+      columns: 2;
+      column-gap: 4rem;
+    }
+  }
+</style>

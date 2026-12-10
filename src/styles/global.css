@@ -1,27 +1,34 @@
 /* System fonts only. Colours follow the visitor's light or dark setting. */
 
 :root {
-  --bg: #fdfdfc;
+  --bg: #f8f8f6;
+  --card: #ffffff;
   --text: #1c1d1f;
   --muted: #5d6066;
-  --line: #e3e3df;
+  --line: #e2e2dd;
   --accent: #1a56c4;
+  --accent-soft: #e8effb;
+  --on-accent: #ffffff;
   --mark-bg: #ffe9a8;
   --mark-text: #3d2c00;
-  --code-bg: #f1f1ee;
+  --code-bg: #efefeb;
 
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  --measure: 40rem;
+  --page: 64rem; /* width of the page frame */
+  --measure: 42rem; /* width of running text, kept short so lines stay readable */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #131416;
+    --bg: #121315;
+    --card: #1a1c1f;
     --text: #e7e7e4;
     --muted: #a0a3a8;
     --line: #2b2d31;
     --accent: #8ab4ff;
+    --accent-soft: #1b2638;
+    --on-accent: #0d1420;
     --mark-bg: #5a4500;
     --mark-text: #ffeebb;
     --code-bg: #1e2023;
@@ -47,12 +54,19 @@ body {
   font-family: var(--font);
   font-size: 1.0625rem;
   line-height: 1.65;
+  border-top: 4px solid var(--accent);
+}
+
+@media (min-width: 48rem) {
+  body {
+    padding: 0 2.5rem;
+  }
 }
 
 .site-header,
 main,
 .site-footer {
-  max-width: var(--measure);
+  max-width: var(--page);
   margin-inline: auto;
 }
 
@@ -64,11 +78,13 @@ main,
   align-items: baseline;
   justify-content: space-between;
   gap: 0.25rem 1.5rem;
-  padding: 1.5rem 0 1rem;
+  padding: 1.25rem 0 1rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .site-name {
-  font-weight: 650;
+  font-weight: 700;
+  font-size: 1.1rem;
   color: var(--text);
   text-decoration: none;
   padding: 0.4rem 0;
@@ -76,12 +92,13 @@ main,
 
 .site-header nav {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.75rem;
 }
 
 .site-header nav a {
   color: var(--muted);
   text-decoration: none;
+  font-weight: 500;
   padding: 0.4rem 0;
 }
 
@@ -91,9 +108,7 @@ main,
 }
 
 .site-header nav a[aria-current='page'] {
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
-  text-decoration-thickness: 2px;
+  box-shadow: 0 2px 0 var(--accent);
 }
 
 .skip {
@@ -113,24 +128,25 @@ main,
 /* Text */
 
 main {
-  padding: 2.5rem 0 4rem;
+  padding: 3rem 0 4.5rem;
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.25;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.35rem);
-  letter-spacing: -0.015em;
+  font-size: clamp(1.9rem, 1.3rem + 2.6vw, 2.75rem);
+  letter-spacing: -0.02em;
   margin: 0 0 0.75rem;
 }
 
 h2 {
-  font-size: 1.3rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
   margin: 2.75rem 0 0.75rem;
 }
 
@@ -160,8 +176,13 @@ a:focus-visible {
   border-radius: 2px;
 }
 
+.prose,
 .lede {
-  font-size: 1.15rem;
+  max-width: var(--measure);
+}
+
+.lede {
+  font-size: 1.18rem;
   color: var(--muted);
 }
 
@@ -169,6 +190,15 @@ a:focus-visible {
   margin: 0 0 0.5rem;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.section-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 1rem;
 }
 
 mark {
@@ -237,6 +267,95 @@ hr {
   margin: 2.5rem 0;
 }
 
+/* Shared pieces */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.4rem 1.5rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.buttons li {
+  margin: 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.97rem;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.primary:hover {
+  filter: brightness(1.1);
+  color: var(--on-accent);
+}
+
+/* A page with running text on the left and a facts panel on the right. */
+
+.with-aside {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.with-aside > aside h2 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1.5rem 0 0.6rem;
+}
+
+.with-aside > aside h2:first-child {
+  margin-top: 0;
+}
+
+@media (min-width: 60rem) {
+  .with-aside {
+    grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+  .with-aside > aside {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 1.5rem;
+  }
+  .with-aside > .prose {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
 /* Footer */
 
 .site-footer {
@@ -244,8 +363,16 @@ hr {
   padding: 1.5rem 0 2.5rem;
   color: var(--muted);
   font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
 }
 
 .site-footer p {
   margin: 0;
+}
+
+.site-footer a {
+  color: inherit;
 }

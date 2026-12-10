@@ -2,24 +2,57 @@
 import Base from '../layouts/Base.astro';
 import Text from '../components/Text.astro';
 import { site } from '../site.config';
-import { getProjects, url } from '../lib/site';
+import { getProjects, url, hasResume, contactLinks } from '../lib/site';
 
 const projects = (await getProjects()).filter((project) => project.data.featured);
 ---
 
 <Base>
-  <section class="intro">
+  <section class="hero">
     <h1><Text value={site.name} /></h1>
     <p class="role"><Text value={site.role} /></p>
     <p class="lede"><Text value={site.intro} /></p>
+    <ul class="buttons">
+      {
+        hasResume && (
+          <li>
+            <a class="button primary" href={url('resume.pdf')}>
+              Resume (PDF)
+            </a>
+          </li>
+        )
+      }
+      {
+        contactLinks.map((link) => (
+          <li>
+            <a class="button" href={link.href}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
+
+  {
+    site.highlights.length > 0 && (
+      <section class="highlights" aria-label="Key numbers">
+        {site.highlights.map((item) => (
+          <div>
+            <span class="value">{item.value}</span>
+            <span class="label">{item.label}</span>
+          </div>
+        ))}
+      </section>
+    )
+  }
 
   <section aria-labelledby="projects-heading">
     <h2 id="projects-heading" class="section-label">Projects</h2>
     <ol class="projects">
       {
         projects.map((project) => (
-          <li>
+          <li class="card">
             <article>
               <h3>
                 <a href={url(`projects/${project.id}/`)}>{project.data.title}</a>
@@ -29,7 +62,8 @@ const projects = (await getProjects()).filter((project) => project.data.featured
               </p>
               {project.data.result && (
                 <p class="result">
-                  <span class="label">Result</span> <Text value={project.data.result} />
+                  <span class="label">Result</span>
+                  <Text value={project.data.result} />
                 </p>
               )}
             </article>
@@ -42,57 +76,131 @@ const projects = (await getProjects()).filter((project) => project.data.featured
 </Base>
 
 <style>
-  .intro {
-    margin-bottom: 3.5rem;
+  .hero {
+    padding: 1rem 0 2.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 1.4rem + 4vw, 3.6rem);
+    margin-bottom: 0.5rem;
   }
   .role {
+    font-size: 1.15rem;
     font-weight: 600;
-    margin-bottom: 1rem;
+    color: var(--accent);
+    margin-bottom: 1.1rem;
   }
-  .section-label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0;
-    padding-bottom: 0.75rem;
+  .hero .lede {
+    max-width: 46rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    margin-bottom: 3.5rem;
+    overflow: hidden;
+  }
+  .highlights div {
+    padding: 1.2rem 1.4rem;
+    border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
+    margin: 0 -1px -1px 0;
   }
+  .highlights .value {
+    display: block;
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .highlights .label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.35;
+    margin-top: 0.25rem;
+  }
+  @media (min-width: 48rem) {
+    .highlights {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
   .projects {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 48rem) {
+    .projects {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .projects li {
     margin: 0;
-    padding: 1.6rem 0;
-    border-bottom: 1px solid var(--line);
+    position: relative;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .projects li:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .projects article {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
   }
   .projects h3 {
-    font-size: 1.3rem;
-    margin: 0 0 0.4rem;
+    font-size: 1.22rem;
+    margin: 0 0 0.5rem;
   }
   .projects h3 a {
     color: var(--text);
-    text-decoration-color: var(--line);
-    text-decoration-thickness: 2px;
+    text-decoration: none;
   }
-  .projects h3 a:hover {
+  /* The whole card is the link. */
+  .projects h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+  }
+  .projects li:hover h3 a {
     color: var(--accent);
-    text-decoration-color: currentColor;
   }
   .summary {
-    margin: 0 0 0.5rem;
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: 1rem;
   }
   .result {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.97rem;
+    margin: auto 0 0;
+    padding: 0.6rem 0.8rem;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.45;
   }
-  .label {
-    font-weight: 600;
-    color: var(--text);
-    margin-right: 0.25rem;
+  .result .label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .projects li {
+      transition: none;
+    }
+    .projects li:hover {
+      transform: none;
+    }
   }
 </style>

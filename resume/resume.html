@@ -1,0 +1,170 @@
+<!doctype html>
+<!--
+  Source for public/resume.pdf. Edit this file, then print it to PDF:
+    msedge --headless=new --no-pdf-header-footer --print-to-pdf=public\resume.pdf resume\resume.html
+  (or open it in any browser and choose Print > Save as PDF, margins "None", no headers and footers).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ethan D. Wiley - Resume</title>
+    <style>
+      @page {
+        size: Letter;
+        margin: 0.45in 0.55in;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+        font-size: 8.9pt;
+        line-height: 1.27;
+        color: #1c1d1f;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      header {
+        border-bottom: 2px solid #1a56c4;
+        padding-bottom: 6pt;
+        margin-bottom: 7pt;
+      }
+      h1 {
+        font-size: 21pt;
+        margin: 0 0 2pt;
+        letter-spacing: -0.01em;
+      }
+      .contact {
+        margin: 0;
+        color: #44474c;
+      }
+      .contact span + span::before {
+        content: '|';
+        margin: 0 6pt;
+        color: #a0a3a8;
+      }
+      h2 {
+        font-size: 8.9pt;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: #1a56c4;
+        margin: 7pt 0 2pt;
+      }
+      p {
+        margin: 0 0 3pt;
+      }
+      ul {
+        margin: 2pt 0 0;
+        padding-left: 13pt;
+      }
+      li {
+        margin-bottom: 1.6pt;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12pt;
+        margin-top: 4pt;
+      }
+      .row .what {
+        font-weight: 650;
+      }
+      .row .when {
+        color: #44474c;
+        white-space: nowrap;
+      }
+      .skills {
+        list-style: none;
+        padding: 0;
+      }
+      .skills b,
+      .label {
+        font-weight: 650;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Ethan D. Wiley</h1>
+      <p class="contact">
+        <span>Alexandria, Kentucky</span>
+        <span><a href="mailto:ewiley0303@gmail.com">ewiley0303@gmail.com</a></span>
+        <span><a href="https://eeethann.github.io/">eeethann.github.io</a></span>
+        <span><a href="https://www.linkedin.com/in/ethan-wiley">linkedin.com/in/ethan-wiley</a></span>
+      </p>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>
+        Computer Information Technology graduate with nearly three years supporting, testing and automating production
+        business applications. Led construction of an automated test framework running 1,600+ checks across 4
+        applications, built the pipelines that run it, and isolates failures layer by layer from network to back end.
+        Runs a monitored home lab with a self-hosted AI agent.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <ul class="skills">
+        <li><b>Test automation:</b> Playwright, JavaScript (Node.js), Python, Bash, Allure reporting, Playwright MCP server, Postman (basic)</li>
+        <li><b>Pipelines and cloud:</b> Harness CI/CD, Bitbucket Pipelines, Git, AWS S3 and CloudFront, Doppler secrets management, Microsoft Entra ID single sign-on, Auth0</li>
+        <li><b>Data and support:</b> SQL (Microsoft SQL Server, SQLite), stored procedures, REST APIs, Jira, Confluence, Sentry, technical documentation</li>
+        <li><b>Systems and networking:</b> Linux (Ubuntu, Raspberry Pi OS), Windows, systemd, TCP/IP, DNS, HTTP/HTTPS, SSH, WireGuard-based mesh VPN (Tailscale), Wireshark, VMware, Hyper-V</li>
+        <li><b>AI-assisted engineering:</b> Claude Code, Claude API, self-hosted language models (Ollama), tool-restricted agents, retrieval-augmented generation, evaluation suites for model output</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="row">
+        <span class="what">IT Application Support Administrator, Fischer Homes, Erlanger, Kentucky</span>
+        <span class="when">February 2024 - Present</span>
+      </div>
+      <ul>
+        <li>Led construction of an automated monitoring and test framework running 1,600+ checks across 4 applications, replacing manual verification and classifying each failure as application or infrastructure.</li>
+        <li>Full-regression execution time fell by 98% (one CRM from 3,000 minutes to 40, another from 2,000 to 60), about 196 hours a year, so regression can run every sprint.</li>
+        <li>Designed the framework's structure: two suites tagged @stable and @sprint, criticality tiers, test ID conventions and a promotion workflow from dev to stable to core. Wrote the team's standards and runbooks.</li>
+        <li>Build and maintain the end-to-end UI tests with Playwright in JavaScript: page objects, fixtures, test data factories and logins through Auth0. Moved the tests there from an earlier vendor tool, including a JSON-to-spec converter.</li>
+        <li>Migrated deployment pipelines from Bitbucket Pipelines runners to Harness with environment locking so concurrent runs do not interfere; published test health reports with trend history to AWS S3 and CloudFront for leadership.</li>
+        <li>Isolate failures across four production web applications to the root layer (DNS resolution, network requests, authentication or back-end response), using network traces and API responses to tell infrastructure outages from application defects.</li>
+        <li>Resolve and escalate tier-two and tier-three tickets for internal CRM platforms used by sales and land teams; use SQL queries and stored procedures to correct data issues; present issues and solutions to executives.</li>
+        <li>Created and tested logins for 14 dedicated Microsoft Entra single sign-on accounts and verified role-based access.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="row"><span class="what">Home Lab</span><span class="when">Ongoing</span></div>
+      <ul>
+        <li>Run a multi-node lab (Raspberry Pi 5, Ubuntu workstation, Windows PC, Raspberry Pi 4) linked by key-based SSH, with about a dozen always-on and scheduled services under systemd.</li>
+        <li>Built nightly incremental rsync snapshot backups with database integrity checks, a watchdog that checks every service every five minutes and pushes alerts to a phone, and a security monitor that baselines open ports, accounts, SSH logins and critical file hashes every ten minutes. Remote access is over a WireGuard-based mesh VPN (Tailscale) with no inbound ports opened.</li>
+      </ul>
+      <div class="row"><span class="what">Self-hosted AI Agent</span><span class="when">Ongoing</span></div>
+      <ul>
+        <li>Self-hosted a large language model with Ollama and built a restricted agent that acts only through an allow-list of about 30 tools, with every action logged, as a defense against prompt injection. Built retrieval over its documents and an evaluation suite of 37 cases in four suites, with a pass-rate history for every run.</li>
+      </ul>
+      <div class="row"><span class="what">Prediction-market Scanner</span><span class="when">2026</span></div>
+      <ul>
+        <li>Wrote a read-only Python collector on a Raspberry Pi 5 that logged Kalshi and Polymarket 15-minute markets to SQLite once a second and tested trading ideas on paper against rules fixed in advance. None passed.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="row">
+        <span class="what">Northern Kentucky University, College of Informatics, Highland Heights, Kentucky</span>
+        <span class="when">December 2025</span>
+      </div>
+      <p>B.S. Computer Information Technology, Network and System Administration track. Minor in Information Systems. GPA 3.68, Dean's List 2022-25. Capstone: led a team of six designing and building a multi-site network topology in GNS3.</p>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <p>Claude Code in Action | Building with the Claude API | Learning SQL Programming | Python Practice: Object-Oriented Programming | JavaScript on the Go: Async</p>
+    </section>
+  </body>
+</html>

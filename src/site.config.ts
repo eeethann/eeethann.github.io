@@ -13,6 +13,14 @@ export const site = {
   description:
     'Ethan Wiley: test automation with Playwright, deployment pipelines, application support and a home lab.',
 
+  // The numbers shown in a row on the home page. Keep them exactly as measured.
+  highlights: [
+    { value: '1,600+', label: 'automated checks running' },
+    { value: '4', label: 'applications covered' },
+    { value: '98%', label: 'less full-regression time' },
+    { value: '~196', label: 'hours saved a year' },
+  ],
+
   // Contact. Leave a value as an empty string to hide that link.
   email: 'ewiley0303@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ethan-wiley',

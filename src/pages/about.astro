@@ -1,39 +1,48 @@
 ---
-import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import Text from '../components/Text.astro';
 import ContactLinks from '../components/ContactLinks.astro';
 import { site } from '../site.config';
-import { url } from '../lib/site';
-
-// The resume link appears once public/resume.pdf exists. Until then the page
-// shows a TODO instead of a broken link.
-const hasResume = existsSync(new URL('../../public/resume.pdf', import.meta.url));
+import { url, hasResume } from '../lib/site';
 ---
 
 <Base title="About">
   <h1>About</h1>
-  {
-    site.about.map((paragraph) => (
-      <p>
-        <Text value={paragraph} />
-      </p>
-    ))
-  }
+  <div class="with-aside">
+    <aside class="card">
+      <h2>Contact</h2>
+      <ContactLinks />
 
-  <h2>Contact</h2>
-  <ContactLinks />
+      <h2>Resume</h2>
+      {
+        hasResume ? (
+          <p class="resume">
+            <a class="button primary" href={url('resume.pdf')}>
+              Download resume (PDF)
+            </a>
+          </p>
+        ) : (
+          <p>
+            <mark>TODO: add your resume at public/resume.pdf. The download link appears here once the file exists.</mark>
+          </p>
+        )
+      }
+    </aside>
 
-  <h2>Resume</h2>
-  {
-    hasResume ? (
-      <p>
-        <a href={url('resume.pdf')}>Download my resume (PDF)</a>
-      </p>
-    ) : (
-      <p>
-        <mark>TODO: add your resume at public/resume.pdf. The download link appears here once the file exists.</mark>
-      </p>
-    )
-  }
+    <div class="prose">
+      {
+        site.about.map((paragraph) => (
+          <p>
+            <Text value={paragraph} />
+          </p>
+        ))
+      }
+    </div>
+  </div>
 </Base>
+
+<style>
+  .resume {
+    margin: 0;
+  }
+</style>
