@@ -1,8 +1,8 @@
 ---
 title: "An automated test and monitoring framework"
 summary: "A Playwright framework that replaced manual verification of four web applications and sorts each failure into application or infrastructure."
-role: "I led the construction of the framework"
-result: "1,600+ checks running across 4 applications"
+role: "I built the framework and did 95% of the work on it"
+result: "98% less full-regression execution time; 1,600+ checks running across 4 applications"
 period: "February 2024 to present"
 stack: ["Playwright", "JavaScript", "Node.js", "Allure", "Jira", "Bitbucket Pipelines"]
 order: 10
@@ -10,7 +10,7 @@ order: 10
 
 ## The problem
 
-The applications were verified by hand. <mark>TODO: say what that looked like before: who did the checking, how often, and what went wrong or got missed.</mark>
+The application support team tested development changes by hand. For each change, someone had to set up data to test with, validate every possibility, and update and track the results in Jira.
 
 ## What I built
 
@@ -39,8 +39,14 @@ Results are reported through Allure, with history and a promotion dashboard, a c
 
 ## My role
 
-I led the construction of the framework, and I build and maintain its end-to-end tests. <mark>TODO: say who else worked on it and what they did.</mark>
+I built all of the test framework. A few other people wrote spec files, and I did 95% of the work.
 
 ## Result
 
-1,600+ checks now run across 4 applications in place of manual verification. <mark>TODO: add any other outcome you can state exactly, such as defects caught before release. Leave it out if you have no figure.</mark>
+1,600+ checks now run across 4 applications in place of manual verification. A project status review reported these figures for the two CRMs:
+
+- **Time.** Full-regression execution time fell by 98%. A full run of the land team's CRM went from 3,000 minutes to 40, and a full run of the sales team's CRM from 2,000 minutes to 60.
+- **Hours returned.** At the earlier pace of 2 full runs a year for one CRM and 3 for the other, that is about 196 hours saved a year.
+- **Frequency.** Regression can now run every sprint.
+- **Defects.** 6 defects were found in the two CRMs.
+- **Coverage.** At the time of the review there were 944 automated test cases for the two CRMs: 393 for one and 551 for the other.

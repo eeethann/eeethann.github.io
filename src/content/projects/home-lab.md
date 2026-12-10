@@ -9,7 +9,7 @@ order: 30
 
 ## The problem
 
-<mark>TODO: say in a sentence or two why you built the lab and what you wanted from it.</mark>
+I built it to automate things around my house, and to have a system I could reach remotely for experimenting with new technologies, AI agents and language models.
 
 ## What I built
 
@@ -33,4 +33,8 @@ This is my own project. I built it with an AI coding assistant, Claude Code.
 
 ## Result
 
-<mark>TODO: no result was supplied. Add a concrete outcome if you have one, for example a failure the watchdog caught, or delete this section.</mark>
+**The watchdog has caught real failures.** Late on 6 December 2026 it alerted that the Pi had stopped answering at all. By the next morning it had also flagged that the security report from the Pi was overdue and that the nightly backup was late, 26.2 hours since the last one against a limit of 26. The router had given the Pi a new address. After the fix, the watchdog reported each one recovered, ending with the next nightly backup.
+
+**It also catches smaller things.** Its history includes a nightly visual check that found 10 of 12 dashboard pages changed.
+
+**The security review found work to do.** I had an AI assistant assess the security of the setup. It found system and driver updates that were overdue and an open port on the Pi, and the watchdog and the security monitor came out of that review.

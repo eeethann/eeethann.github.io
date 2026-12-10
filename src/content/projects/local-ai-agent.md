@@ -10,7 +10,7 @@ order: 40
 
 ## The problem
 
-<mark>TODO: say in a sentence or two why you built this and what you wanted the agent to do.</mark>
+I wanted to use my own resources instead of relying on tokens from OpenAI or Anthropic.
 
 ## What I built
 
@@ -30,4 +30,4 @@ This is my own project. I built it with an AI coding assistant, Claude Code.
 
 ## Result
 
-The agent's model steps are covered by 37 evaluation cases, and every run is added to a pass-rate history. <mark>TODO: add one example of a problem the suite caught, if you want to give one.</mark>
+The agent's model steps are covered by 37 evaluation cases, and every run is added to a pass-rate history.
