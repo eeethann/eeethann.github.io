@@ -1,0 +1,152 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Text from '../../components/Text.astro';
+import { isTodo } from '../../site.config';
+import { getProjects, url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      previous: projects[index - 1],
+      next: projects[index + 1],
+    },
+  }));
+}
+
+const { project, previous, next } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, role, result, period, stack } = project.data;
+---
+
+<Base title={title} description={isTodo(summary) ? undefined : summary}>
+  <article>
+    <header class="project-header">
+      <p class="eyebrow"><a href={url()}>Projects</a></p>
+      <h1>{title}</h1>
+      <p class="lede"><Text value={summary} /></p>
+      <dl class="facts">
+        <div>
+          <dt>Role</dt>
+          <dd><Text value={role} /></dd>
+        </div>
+        {
+          result && (
+            <div>
+              <dt>Result</dt>
+              <dd>
+                <Text value={result} />
+              </dd>
+            </div>
+          )
+        }
+        {
+          period && (
+            <div>
+              <dt>When</dt>
+              <dd>
+                <Text value={period} />
+              </dd>
+            </div>
+          )
+        }
+        {
+          stack.length > 0 && (
+            <div>
+              <dt>Tools</dt>
+              <dd>{stack.join(', ')}</dd>
+            </div>
+          )
+        }
+      </dl>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  <nav class="more" aria-label="More projects">
+    {
+      previous && (
+        <a class="prev" href={url(`projects/${previous.id}/`)}>
+          <span>Previous</span>
+          {previous.data.title}
+        </a>
+      )
+    }
+    {
+      next && (
+        <a class="next" href={url(`projects/${next.id}/`)}>
+          <span>Next</span>
+          {next.data.title}
+        </a>
+      )
+    }
+  </nav>
+</Base>
+
+<style>
+  .project-header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow a {
+    color: inherit;
+  }
+  .facts {
+    margin: 1.75rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .facts div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .facts dt {
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding-top: 0.1rem;
+  }
+  .facts dd {
+    margin: 0;
+  }
+  .more {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .more a {
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .more a:hover {
+    text-decoration: underline;
+  }
+  .more span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+  .more .next {
+    grid-column: 2;
+    text-align: right;
+  }
+  @media (max-width: 30rem) {
+    .more {
+      grid-template-columns: 1fr;
+    }
+    .more .next {
+      grid-column: 1;
+      text-align: left;
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { site, isTodo } from '../site.config';
+import { url } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const name = isTodo(site.name) ? 'Portfolio' : site.name;
+const { title, description = isTodo(site.description) ? '' : site.description } = Astro.props;
+const pageTitle = title ? `${title} | ${name}` : name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const trimmed = path.replace(/\/$/, '');
+const onAbout = trimmed.endsWith('/about');
+const onSkills = trimmed.endsWith('/skills');
+const onProjects = !onAbout && !onSkills;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <meta property="og:title" content={pageTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="site-name" href={url()}>{name}</a>
+      <nav aria-label="Main">
+        <a href={url()} aria-current={onProjects ? 'page' : undefined}>Projects</a>
+        <a href={url('skills/')} aria-current={onSkills ? 'page' : undefined}>Skills</a>
+        <a href={url('about/')} aria-current={onAbout ? 'page' : undefined}>About</a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>{name}</p>
+    </footer>
+  </body>
+</html>

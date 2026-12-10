@@ -1,0 +1,43 @@
+---
+import { site, isTodo } from '../site.config';
+
+const links = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}`, text: site.email },
+  { label: 'LinkedIn', value: site.linkedin, href: site.linkedin, text: 'LinkedIn' },
+  { label: 'GitHub', value: site.github, href: site.github, text: 'GitHub' },
+].filter((link) => link.value.trim() !== '');
+---
+
+<ul class="contact">
+  {
+    links.map((link) => (
+      <li>
+        {isTodo(link.value) ? (
+          <mark>
+            {link.label}: {link.value}
+          </mark>
+        ) : (
+          <a href={link.href} rel={link.href.startsWith('http') ? 'me noopener' : undefined}>
+            {link.text}
+          </a>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+  .contact a {
+    display: inline-block;
+    padding: 0.35rem 0;
+    overflow-wrap: anywhere;
+  }
+</style>

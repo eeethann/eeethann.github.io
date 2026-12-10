@@ -1,0 +1,11 @@
+---
+// Prints a text value, highlighted when it is still a TODO placeholder.
+import { isTodo } from '../site.config';
+
+interface Props {
+  value: string;
+}
+const { value } = Astro.props;
+---
+
+{isTodo(value) ? <mark>{value}</mark> : value}

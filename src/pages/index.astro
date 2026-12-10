@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Text from '../components/Text.astro';
+import { site } from '../site.config';
+import { getProjects, url } from '../lib/site';
+
+const projects = (await getProjects()).filter((project) => project.data.featured);
+---
+
+<Base>
+  <section class="intro">
+    <h1><Text value={site.name} /></h1>
+    <p class="role"><Text value={site.role} /></p>
+    <p class="lede"><Text value={site.intro} /></p>
+  </section>
+
+  <section aria-labelledby="projects-heading">
+    <h2 id="projects-heading" class="section-label">Projects</h2>
+    <ol class="projects">
+      {
+        projects.map((project) => (
+          <li>
+            <article>
+              <h3>
+                <a href={url(`projects/${project.id}/`)}>{project.data.title}</a>
+              </h3>
+              <p class="summary">
+                <Text value={project.data.summary} />
+              </p>
+              {project.data.result && (
+                <p class="result">
+                  <span class="label">Result</span> <Text value={project.data.result} />
+                </p>
+              )}
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+    {projects.length === 0 && <p><mark>TODO: add a project in src/content/projects.</mark></p>}
+  </section>
+</Base>
+
+<style>
+  .intro {
+    margin-bottom: 3.5rem;
+  }
+  .role {
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .section-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .projects {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .projects li {
+    margin: 0;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .projects h3 {
+    font-size: 1.3rem;
+    margin: 0 0 0.4rem;
+  }
+  .projects h3 a {
+    color: var(--text);
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 2px;
+  }
+  .projects h3 a:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+  .summary {
+    margin: 0 0 0.5rem;
+  }
+  .result {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.97rem;
+  }
+  .label {
+    font-weight: 600;
+    color: var(--text);
+    margin-right: 0.25rem;
+  }
+</style>
