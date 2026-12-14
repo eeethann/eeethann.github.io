@@ -7,6 +7,15 @@
 - **Test process design:** a promotion workflow (dev, then stable, then core), test standards and vendor onboarding documentation.
 - **Tool migration:** moving tests from a legacy vendor tool to Playwright, including a JSON-to-spec converter and a build-versus-buy comparison of commercial alternatives.
 
+## Web3 and dapp testing
+
+From a personal project, the [dapp test kit](/projects/dapp-test-kit/):
+
+- **Wallet flows in Playwright with TypeScript:** connecting, switching networks, approving and sending transactions, and the cases where the person rejects, speeds up or cancels.
+- **A mock wallet** injected into the page, and the real MetaMask extension driven with dAppwright.
+- **A local chain per test worker** with Foundry's anvil, reset before every test, with control over when blocks are produced.
+- **Small Solidity contracts** for the sample dapp, and reading chain state from tests with viem.
+
 ## Debugging and defect analysis
 
 - Playwright Inspector, trace and report review, and telling test failures apart from application failures.
@@ -23,6 +32,7 @@
 ## CI/CD and reporting
 
 - **Bitbucket Pipelines:** YAML configuration, cron runs, artifacts and repository variables for secrets.
+- **GitHub Actions:** on a personal project, test workflows with a published Allure report, read-only tokens, actions pinned to exact commits and Dependabot updates.
 - **Reporting:** Allure with history and a promotion dashboard, Playwright HTML reports, a custom React/HTML results dashboard and Slack webhook alerts.
 - **Harness:** moving deployment pipelines over from Bitbucket Pipelines.
 - **AWS S3 and CloudFront:** publishing test health reports with trend history.
