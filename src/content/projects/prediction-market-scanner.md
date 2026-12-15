@@ -14,6 +14,8 @@ I wanted an algorithm and a forecaster to use in trading, and possibly to automa
 
 ## What I built
 
+The code is public: [github.com/eeethann/prediction-market-scanner](https://github.com/eeethann/prediction-market-scanner).
+
 **A read-only collector.** The scanner watches Kalshi's 15-minute "price up or down" markets for Bitcoin, Ethereum, Solana and XRP, with more assets added in later versions. For the same moment it records the matching Polymarket market, which acts as a faster "leader" price, and the Coinbase spot price as a reference. It records how every 15-minute window settled. It never places a trade.
 
 **How often it runs.** Continuously, as a systemd service on a Raspberry Pi 5. Order books and trades stream in over websockets, and one snapshot is taken every second. Each window is looked up 60 seconds before it starts, so data begins within a second of the boundary.

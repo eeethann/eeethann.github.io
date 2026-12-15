@@ -14,6 +14,8 @@ I built it to automate things around my house, and to have a system I could reac
 
 ## What I built
 
+A version of the watchdog and the security check, with my own settings taken out, is public: [github.com/eeethann/homelab-watchdog](https://github.com/eeethann/homelab-watchdog).
+
 **The lab.** A Raspberry Pi 5, an Ubuntu workstation, a Windows PC and a Raspberry Pi 4, linked by key-based SSH. About a dozen always-on and scheduled services run under systemd.
 
 **Backups.** Every night an incremental rsync snapshot is taken from the Pi to the workstation. Databases are checked for integrity when they arrive, daily and weekly copies are retained, and the code history is also kept off the device in Git.

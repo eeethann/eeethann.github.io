@@ -14,6 +14,8 @@ I wanted to use my own resources instead of relying on tokens from OpenAI or Ant
 
 ## What I built
 
+The fact check, the grading step and the evaluation runner are public as a separate project that uses made-up facts: [github.com/eeethann/llm-eval-suite](https://github.com/eeethann/llm-eval-suite).
+
 **The model.** I installed NVIDIA drivers and self-hosted a large language model with Ollama, a 32-billion-parameter model at first, split across GPU and system memory.
 
 **A restricted agent.** The model can act only through an allow-list of about 30 tools, and every action is logged. This is a defence against prompt injection. Its email ability is limited to one recipient.
